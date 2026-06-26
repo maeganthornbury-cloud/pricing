@@ -423,7 +423,6 @@ h1{
                 <th>Height</th>
                 <th>Glass Type</th>
                 <th title="Select an option">Options</th>
-                <th title="Minimum each price when Shape is selected">Shape Min</th>
                 <th>Each</th>
                 <th>Total</th>
                 <th></th>
@@ -967,13 +966,11 @@ function printBreakdown() {
     height: row.querySelector('.height')?.value || '',
     glassType: row.querySelector('.glassTypeInput')?.value || '',
     optionText: row.querySelector('.optionType')?.value || '',
-    shapeMinimum: row.querySelector('.shapeMinimum')?.value || '',
     eachPrice: row.querySelector('.eachPrice')?.innerText || '$0.00',
     lineTotal: row.querySelector('.lineTotal')?.innerText || '$0.00'
   })).filter(row => row.glassType.trim() !== '');
 
   const hasOptions = printableRows.some(row => row.optionText.trim() !== '');
-  const hasShapeMinimums = printableRows.some(row => row.shapeMinimum.trim() !== '');
   const hasOrderNotes = orderNotes.trim() !== '';
 
   let breakdownWindow = window.open('', '', 'width=800,height=600');
@@ -993,7 +990,6 @@ function printBreakdown() {
 
   const headers = ['Qty', 'Size (W x H)', 'Glass Type'];
   if (hasOptions) headers.push('Options');
-  if (hasShapeMinimums) headers.push('Shape Min');
   headers.push('Each Price', 'Line Total');
 
   breakdownWindow.document.write('<table>');
@@ -1005,7 +1001,6 @@ function printBreakdown() {
     breakdownWindow.document.write(`<td>${escapeHtml(row.width)} x ${escapeHtml(row.height)}</td>`);
     breakdownWindow.document.write(`<td>${escapeHtml(row.glassType)}</td>`);
     if (hasOptions) breakdownWindow.document.write(`<td>${escapeHtml(row.optionText)}</td>`);
-    if (hasShapeMinimums) breakdownWindow.document.write(`<td>${escapeHtml(row.shapeMinimum)}</td>`);
     breakdownWindow.document.write(`<td>${escapeHtml(row.eachPrice)}</td>`);
     breakdownWindow.document.write(`<td>${escapeHtml(row.lineTotal)}</td>`);
     breakdownWindow.document.write('</tr>');
@@ -1040,7 +1035,6 @@ document.getElementById('glassTableBody').addEventListener('click', function(e) 
   const typeEl = row.querySelector('.glassTypeInput');
   const optionEl = row.querySelector('.optionType');
   const listEl = row.querySelector('.glassList');
-  const shapeMinEl = row.querySelector('.shapeMinimum');
   const eachEl = row.querySelector('.eachPrice');
   const lineEl = row.querySelector('.lineTotal');
 
@@ -1049,7 +1043,6 @@ document.getElementById('glassTableBody').addEventListener('click', function(e) 
   if (heightEl) heightEl.value = '';
   if (typeEl) typeEl.value = '';
   if (optionEl) optionEl.value = '';
-  if (shapeMinEl) shapeMinEl.value = '';
   if (listEl) { listEl.innerHTML = ''; listEl.style.display = 'none'; }
   if (eachEl) eachEl.innerText = '$0.00';
   if (lineEl) lineEl.innerText = '$0.00';
@@ -1127,7 +1120,6 @@ function addRow() {
       <input type="text" class="optionType" placeholder="Type option..." autocomplete="off">
       <ul class="optionListSmart"></ul>
     </td>
-    <td><input type="text" class="shapeMinimum" placeholder="$0.00" inputmode="decimal"></td>
     <td class="eachPrice">$0.00</td>
     <td class="lineTotal">$0.00</td>
     <td class="delete-cell">
@@ -1402,8 +1394,7 @@ function saveQuoteState() {
     width: row.querySelector('.width')?.value || '',
     height: row.querySelector('.height')?.value || '',
     glassType: row.querySelector('.glassTypeInput')?.value || '',
-    optionType: row.querySelector('.optionType')?.value || '',
-    shapeMinimum: row.querySelector('.shapeMinimum')?.value || ''
+    optionType: row.querySelector('.optionType')?.value || ''
   }));
 
   const state = {
@@ -1461,7 +1452,6 @@ function restoreQuoteState() {
       glassInput.dataset.selectedGlass = rowState.glassType || '';
     }
     row.querySelector('.optionType').value = rowState.optionType || '';
-    row.querySelector('.shapeMinimum').value = rowState.shapeMinimum || '';
   });
 
   return true;
@@ -1476,7 +1466,6 @@ function updateTotals() {
     const heightInput = row.querySelector('.height').value;
     const glassType = row.querySelector('.glassTypeInput').value;
     const optionValue = (row.querySelector('.optionType')?.value || '').trim();
-    const shapeMinimumValue = toNumber(row.querySelector('.shapeMinimum')?.value || '');
 
     const bevelChecked = optionValue.startsWith('Bevel');
     const bevelWidth =
@@ -1603,9 +1592,6 @@ if (isTempered && (shapeChecked || patternChecked)) {
     let eachPrice = basePrice + bevelCost;
     if (shapeChecked) {
       eachPrice *= 1.25;
-      if (!Number.isNaN(shapeMinimumValue) && shapeMinimumValue > 0) {
-        eachPrice = Math.max(eachPrice, shapeMinimumValue);
-      }
     }
 
     if (patternChecked) {
@@ -1796,8 +1782,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 </body>
 </html>
 
-<style>#glassTable th:nth-child(5), #glassTable td:nth-child(5){width:180px !important;} .shapeMinimum,
-.optionType{width:170px !important;}</style>
+<style>#glassTable th:nth-child(5), #glassTable td:nth-child(5){width:180px !important;} .optionType{width:170px !important;}</style>
 
 <style>
 .glassTypeInput{
@@ -1811,7 +1796,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   font-size:14px !important;
 }
 
-.shapeMinimum,
 .optionType{
   width:180px !important;
 }
@@ -1896,7 +1880,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     max-width:385px !important;
 }
 
-.shapeMinimum,
 .optionType{
     width:180px !important;
 }
@@ -2081,9 +2064,7 @@ body > div[style*="display:block"] > div:first-child > div[style*="max-width: 60
 #glassTable th:nth-child(7),
 #glassTable td:nth-child(7){width:10% !important; min-width:0 !important; max-width:none !important;}
 #glassTable th:nth-child(8),
-#glassTable td:nth-child(8){width:10% !important; min-width:0 !important; max-width:none !important;}
-#glassTable th:nth-child(9),
-#glassTable td:nth-child(9){width:3% !important; min-width:36px !important; max-width:none !important;}
+#glassTable td:nth-child(8){width:3% !important; min-width:36px !important; max-width:none !important;}
 
 #glassTable input,
 #glassTable select,
@@ -2091,7 +2072,6 @@ body > div[style*="display:block"] > div:first-child > div[style*="max-width: 60
 .width,
 .height,
 .glassTypeInput,
-.shapeMinimum,
 .optionType{
   width:100% !important;
   min-width:0 !important;
@@ -2244,9 +2224,7 @@ body > div[style*="display:block"] > div:first-child > div[style*="max-width: 60
 #glassTable th:nth-child(7),
 #glassTable td:nth-child(7){width:10% !important;}
 #glassTable th:nth-child(8),
-#glassTable td:nth-child(8){width:10% !important;}
-#glassTable th:nth-child(9),
-#glassTable td:nth-child(9){width:3% !important; min-width:36px !important;}
+#glassTable td:nth-child(8){width:3% !important; min-width:36px !important;}
 
 @media (max-width: 700px){
   body > div[style*="display:block"]{
@@ -2477,10 +2455,9 @@ input:focus, select:focus, textarea:focus{
 #glassTable th:nth-child(3), #glassTable td:nth-child(3){width:8% !important;}
 #glassTable th:nth-child(4), #glassTable td:nth-child(4){width:36% !important;}
 #glassTable th:nth-child(5), #glassTable td:nth-child(5){width:18% !important;}
-#glassTable th:nth-child(6), #glassTable td:nth-child(6){width:9% !important;}
-#glassTable th:nth-child(7), #glassTable td:nth-child(7){width:10% !important; text-align:right !important;}
-#glassTable th:nth-child(8), #glassTable td:nth-child(8){width:10% !important; text-align:right !important;}
-#glassTable th:nth-child(9), #glassTable td:nth-child(9){width:40px !important; text-align:center !important;}
+#glassTable th:nth-child(6), #glassTable td:nth-child(6){width:11% !important; text-align:right !important;}
+#glassTable th:nth-child(7), #glassTable td:nth-child(7){width:11% !important; text-align:right !important;}
+#glassTable th:nth-child(8), #glassTable td:nth-child(8){width:40px !important; text-align:center !important;}
 
 .eachPrice,
 .lineTotal{
@@ -2490,7 +2467,6 @@ input:focus, select:focus, textarea:focus{
 }
 
 .glassTypeInput,
-.shapeMinimum,
 .optionType{
   min-width:0 !important;
   max-width:none !important;
