@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kentucky Mirror and Plate Glass Price Calculator</title>
+  <style>
+    
+body {
+  font-family: Arial, sans-serif;
+  margin: 10px auto;
+  max-width: 1600px;
+}
+
+
+#glassTable {
+  width: 100%;
+}
+
+
+#glassTable th,
+#glassTable td {
+  overflow: visible !important;
+}
+
+#glassTable th:nth-child(1), #glassTable td:nth-child(1) { width: 50px; }
+#glassTable th:nth-child(2), #glassTable td:nth-child(2) { width: 80px; }
+#glassTable th:nth-child(3), #glassTable td:nth-child(3) { width: 80px; }
+#glassTable th:nth-child(5), #glassTable td:nth-child(5) { width: 55px; }
+#glassTable th:nth-child(6), #glassTable td:nth-child(6) { width: 90px; }
+#glassTable th:nth-child(7), #glassTable td:nth-child(7) { width: 60px; }
+#glassTable th:nth-child(8), #glassTable td:nth-child(8) { width: 65px; }
+#glassTable th:nth-child(9), #glassTable td:nth-child(9) { width: 100px; }
+#glassTable th:nth-child(10), #glassTable td:nth-child(10) { width: 110px; }
+#glassTable th:nth-child(11), #glassTable td:nth-child(11) { width: 50px; }
+
+.glassTypeInput {
+  width: 100%;
+  min-width: 250px;
+  max-width: 650px;
+  box-sizing: border-box;
+}
+
+    h1 { text-align: center; }
+    .container { display: flex; }
+    .section { width: 50%; padding: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 12px; text-align: center; }
+    input, select { width: 90%; }
+    .buttons { margin-top: 15px; }
+    #hardwareList { overflow-y: auto; max-height: 200px; border: 1px solid #ccc; padding: 5px; list-style: none; }
+    #hardwareList li { cursor: pointer; margin: 5px 0; }
+    #hardwareDropdownBtn { margin-left: 5px; }
+
+.glassList li.active {
+  background-color: #cce5ff;
+}
+    .glassTypeInput {
+      width: 100%;
+      max-width: 750px;
+      height: 12px;
+      font-size: 16px;
+      padding: 1px;
+    }
+
+    .glassList {
+      z-index: 99999 !important;
+      box-shadow: 0 4px 10px rgba(0,0,0,.25);
+      position: absolute;
+      background: #fff;
+      border: 1px solid #ccc;
+      max-height: 200px;
+      overflow-y: auto;
+      list-style: none;
+      padding: 0;
+      margin-top: 2px;
+      display: none;
+      z-index: 1000;
+    }
+    .glassList li {
+      padding: 15px;
+      cursor: pointer;
+      font-size: 12px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    .glassList li:hover { background-color: #eee; }
+    .dropdown-container { position: relative; }
+
+    .special-pricing-toggle {
+      text-align: left;
+      margin-bottom: 10px;
+    }
+    .special-pricing-toggle label {
+      display: flex;
+      align-items: left;
+      font-size: 12px;
+    }
+    .special-pricing-toggle input[type="checkbox"] {
+      margin-left: 1px;
+    }
+
+    .buttons button {
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      background-color: lightgrey;
+      color: black;
+      border: none;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    #top-link-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #007BFF;
+      padding: 10px 15px;
+      border-radius: 8px;
+      z-index: 9999;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    #top-link-box-a {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      background-color: #007BFF;
+      padding: 10px 15px;
+      border-radius: 8px;
+      z-index: 9999;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    #top-link-box-b {
+      position: fixed;
+      top: 20px;
+      right: 200px;
+      background-color: #007BFF;
+      padding: 10px 15px;
+      border-radius: 8px;
+      z-index: 9999;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    #top-link-box-c {
+  position: fixed;
+  top: 20px;
+  right: 400px; /* positions it beside the Sq Ft button */
+  background-color: #007BFF;
+  padding: 10px 15px;
+  border-radius: 8px;
+  z-index: 9999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 6px;
+      border-radius: 6px;
+    }
+    .icon-btn:hover { background: #f3f3f3; }
+    .delete-cell { width: 40px; }
+  
+/* Responsive Layout */
+body{
+  max-width:1700px !important;
+  margin:20px auto !important;
+}
+
+#hardwareSection{
+  flex:0 0 325px !important;
+  width:325px !important;
+  min-width:325px !important;
+  max-width:325px !important;
+}
+
+#glassTable th:nth-child(1), #glassTable td:nth-child(1){width:55px;}
+#glassTable th:nth-child(2), #glassTable td:nth-child(2){width:70px;}
+#glassTable th:nth-child(3), #glassTable td:nth-child(3){width:70px;}
+#glassTable th:nth-child(5), #glassTable td:nth-child(5){width:60px;}
+#glassTable th:nth-child(6), #glassTable td:nth-child(6){width:95px;}
+#glassTable th:nth-child(7), #glassTable td:nth-child(7){width:60px;}
+#glassTable th:nth-child(8), #glassTable td:nth-child(8){width:65px;}
+#glassTable th:nth-child(9), #glassTable td:nth-child(9){width:100px;}
+#glassTable th:nth-child(10), #glassTable td:nth-child(10){width:110px;}
+#glassTable th:nth-child(11), #glassTable td:nth-child(11){width:55px;}
+
+.qty{
+  width:65px !important;
+}
+
+.glassTypeInput{
+  width:100% !important;
+  min-width:280px !important;
+  max-width:500px !important;
+  height:34px !important;
+  font-size:16px !important;
+  padding:6px 8px !important;
+  box-sizing:border-box;
+}
+
+#glassTable th,
+#glassTable td{
+  white-space:nowrap;
+}
+
+
+
+#hardwareSection{
+  border-top:1px solid #ddd;
+  padding-top:15px;
+}
+
+h1{
+  margin-top:5px;
+  margin-bottom:10px;
+}
+
+#hardwareDropdown{
+  max-width:700px;
+  width:700px;
+}
+
+#hardwareSearch{
+  width:600px !important;
+}
+
+#hardwareList{
+  width:680px;
+}
+</style>
+
+<style>
+.customer-search-wrap{
+  position:relative;
+  width:100%;
+}
+
+#customerName{
+  border:1px solid #aaa;
+  border-radius:6px;
+  background:#fff;
+}
+
+#customerName:focus{
+  outline:2px solid #8bbcff;
+  border-color:#4d90fe;
+}
+
+.customer-search-list{
+  position:absolute;
+  top:calc(100% + 3px);
+  left:0;
+  right:0;
+  z-index:100000;
+  display:none;
+  max-height:240px;
+  overflow-y:auto;
+  margin:0;
+  padding:4px 0;
+  list-style:none;
+  background:#fff;
+  border:1px solid #bbb;
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+
+.customer-search-list li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 11px;
+  cursor:pointer;
+  font-size:14px;
+  text-align:left;
+}
+
+.customer-search-list li:hover,
+.customer-search-list li.active{
+  background:#e8f2ff;
+}
+
+.customer-search-list small{
+  flex:0 0 auto;
+  color:#555;
+  font-size:12px;
+}
+</style>
+
+<style id="clean-hardware-dropdown">
+#hardwareDropdown{
+  position:relative !important;
+  overflow:visible !important;
+}
+
+#hardwareSearch{
+  border:1px solid #aaa !important;
+  border-radius:6px !important;
+  padding:7px 9px !important;
+  box-sizing:border-box !important;
+}
+
+#hardwareSearch:focus{
+  outline:2px solid #8bbcff !important;
+  border-color:#4d90fe !important;
+}
+
+#hardwareDropdownBtn{
+  border:1px solid #aaa !important;
+  border-radius:6px !important;
+  background:#f5f5f5 !important;
+  cursor:pointer !important;
+}
+
+#hardwareList{
+  position:absolute !important;
+  top:calc(100% + 4px) !important;
+  left:0 !important;
+  right:0 !important;
+  z-index:100000 !important;
+  display:none;
+  width:100% !important;
+  max-width:none !important;
+  max-height:280px !important;
+  overflow-y:auto !important;
+  margin:0 !important;
+  padding:4px 0 !important;
+  list-style:none !important;
+  background:#fff !important;
+  border:1px solid #bbb !important;
+  border-radius:6px !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.18) !important;
+}
+
+#hardwareList li{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  margin:0 !important;
+  padding:9px 11px !important;
+  cursor:pointer !important;
+  font-size:14px !important;
+  text-align:left !important;
+}
+
+#hardwareList li:hover,
+#hardwareList li.active{
+  background:#e8f2ff !important;
+}
+
+#hardwareList small{
+  flex:0 0 auto;
+  color:#555;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand-block">
+      <div class="brand-kicker">Kentucky Mirror + Plate Glass</div>
+      <h1>Pricing Calculator</h1>
+    </div>
+    <nav id="navBar" class="app-nav" aria-label="Pricing links">
+      <a href="https://kympg.netlify.app">Home</a>
+      <a href="https://breakagepricing.netlify.app">Breakage Pricing</a>
+      <a href="https://kymirrorpricelist.netlify.app">Sq Ft Price List</a>
+      <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTrRaSDIjGQqU1I2zaHBgkGZb7JfRSA51MytYvgfWq1kXoZIcLgwn1KMMY46o_S2nTgt_Ew1bVxbVd7/pubhtml" target="_blank">Stock Mirrors</a>
+    </nav>
+  </header>
+
+  <main class="quote-workspace">
+    <section class="workspace-main" aria-label="Quote details">
+      <section class="panel customer-panel">
+        <div class="panel-heading">
+          <h2>Customer</h2>
+        </div>
+        <div class="customer-grid">
+          <label class="field-block" for="customerName">
+            <span>Name</span>
+            <div class="customer-search-wrap">
+              <input type="text" id="customerName" placeholder="Search customer..." autocomplete="off">
+              <ul id="customerSearchList" class="customer-search-list"></ul>
+            </div>
+          </label>
+          <label class="field-block" for="customerPhone">
+            <span>Phone</span>
+            <input type="tel" id="customerPhone" placeholder="(123) 456-7890">
+          </label>
+          <label class="field-block notes-field" for="orderNotes">
+            <span>Notes</span>
+            <input type="text" id="orderNotes" placeholder="Order notes">
+          </label>
+        </div>
+        <span id="customerPricingStatus" class="visually-hidden">Price Tier 1</span>
+      </section>
+
+      <section class="panel glass-panel">
+        <div class="panel-heading glass-heading">
+          <h2>Glass Lines</h2>
+          <button class="btn btn-primary" onclick="addRow()" type="button">Add Line</button>
+        </div>
+        <div class="table-shell">
+          <table id="glassTable">
+            <thead>
+              <tr>
+                <th>Qty</th>
+                <th>Width</th>
+                <th>Height</th>
+                <th>Glass Type</th>
+                <th title="Select an option">Options</th>
+                <th>Each</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="glassTableBody"></tbody>
+          </table>
+        </div>
+        <datalist id="optionList">
+          <option value='Bevel 1/2"'>
+          <option value='Bevel 1"'>
+          <option value='Bevel 1 1/4"'>
+          <option value='Shape'>
+          <option value='Pattern'>
+        </datalist>
+      </section>
+
+      <section id="hardwareSection" class="panel hardware-panel">
+        <div class="panel-heading">
+          <h2>Hardware & Misc</h2>
+          <button class="btn btn-secondary" onclick="clearHardware()" type="button">Clear</button>
+        </div>
+        <div id="hardwareDropdown" class="dropdown-container hardware-control">
+          <input id="hardwareSearch" type="text" placeholder="Search hardware...">
+          <button id="hardwareDropdownBtn" type="button" aria-label="Show hardware list">v</button>
+          <ul id="hardwareList" class="dropdown-list"></ul>
+        </div>
+        <h3 id="hardwarePrice">Hardware Price: $0.00</h3>
+      </section>
+    </section>
+
+    <aside class="summary-panel" aria-label="Quote summary">
+      <div class="summary-card">
+        <div class="summary-heading">Quote Summary</div>
+        <h3 id="grandTotal">Grand Total: $0.00</h3>
+        <h3 id="grandTotalTax">Grand Total with Tax (6%): $0.00</h3>
+        <div class="summary-actions">
+          <button class="btn btn-print" onclick="printBreakdown()" type="button">Print Breakdown</button>
+          <button class="btn btn-secondary" onclick="clearForm()" type="button">Clear Form</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+// ===================== DATA SECTION =====================
+// Pricing is now loaded from Google Sheets (Glass + Hardware).
+// All sizing/minimum/bevel/shape rules remain the same — only the price tables moved out of the code.
+//
+// ✅ HOW TO SET UP YOUR GOOGLE SHEET
+// Create a Google Sheet with these tabs (exact names recommended):
+//   1) Glass_Standard   columns: Glass Type | Price | Min | Min Type
+//   2) Glass_Special    columns: Glass Type | Price Teir 2 | Price Teir 3 | ... | Price Teir 10 | Min | Min Type
+//   3) Customers        columns: Customer | Price Tier
+//   4) Hardware         columns: Part | Price
+//
+// Then: File → Share → Publish to web → Publish EACH TAB as "CSV"
+// Paste the published CSV links below.
+//
+// Tip: Keep the "Glass Type" text EXACTLY how you want it to appear in the dropdown.
+// The calculator matches the text exactly.
+
+const SHEET_CSV = {
+  glassStandard: "https://docs.google.com/spreadsheets/d/1NJS6RbTqk5JDWKs6xgP3PA6cLYYHMalYXBzclECSw-0/gviz/tq?tqx=out:csv&gid=0",
+  glassSpecial:  "https://docs.google.com/spreadsheets/d/1NJS6RbTqk5JDWKs6xgP3PA6cLYYHMalYXBzclECSw-0/gviz/tq?tqx=out:csv&gid=1205552692",
+  customers:     "https://docs.google.com/spreadsheets/d/1NJS6RbTqk5JDWKs6xgP3PA6cLYYHMalYXBzclECSw-0/gviz/tq?tqx=out:csv&sheet=Customers",
+  hardware:      "https://docs.google.com/spreadsheets/d/1NJS6RbTqk5JDWKs6xgP3PA6cLYYHMalYXBzclECSw-0/gviz/tq?tqx=out:csv&gid=1473389068"
+};
+
+// These get populated from Google Sheets
+let standardglassPartsData = {};
+let tierGlassPartsData     = {};
+let hardwareParts          = {};
+let customerPricingMap     = {};
+let customerNames          = [];
+
+// Active glass dataset, selected by customer price tier
+let glassPartsData = standardglassPartsData;
+let activePriceTier = 1;
+const MAX_PRICE_TIER = 10;
+
+// Bevel pricing stays in code (rule-based pricing table)
+const bevelPrices = {
+  "1/4": { "1/2": { price: 0.3, min: 25 }, "1": { price: 0.4, min: 25 }, "1 1/4": { price: 0.5, min: 25 }},
+  "3/8": { "1/2": { price: 0.8, min: 35 }, "1": { price: 0.8, min: 35 }, "1 1/4": { price: 0.8, min: 35 }},
+  "1/2": { "1/2": { price: 0.8, min: 35 }, "1": { price: 0.8, min: 35 }, "1 1/4": { price: 0.8, min: 35 }}
+};
+
+// ------- CSV loader helpers (no dependencies) -------
+function parseCsv(text) {
+  // Handles commas + quotes. Returns array of rows (array of strings).
+  const rows = [];
+  let row = [];
+  let cur = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (ch === '"') {
+      if (inQuotes && next === '"') { // escaped quote
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+      continue;
+    }
+
+    if (!inQuotes && (ch === ',')) {
+      row.push(cur);
+      cur = '';
+      continue;
+    }
+
+    if (!inQuotes && (ch === '\n' || ch === '\r')) {
+      // handle CRLF
+      if (ch === '\r' && next === '\n') i++;
+      row.push(cur);
+      rows.push(row);
+      row = [];
+      cur = '';
+      continue;
+    }
+
+    cur += ch;
+  }
+
+  // last cell
+  if (cur.length || row.length) {
+    row.push(cur);
+    rows.push(row);
+  }
+
+  // trim cells
+  return rows.map(r => r.map(c => (c ?? '').toString().trim()));
+}
+
+async function fetchCsv(url) {
+  if (!url || url.includes("PASTE_")) return null;
+
+  // Force fresh fetch
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Failed to fetch CSV (${res.status}): ${url}`);
+  const text = await res.text();
+
+  // Some Google publish links start with a UTF-8 BOM
+  return text.replace(/^\uFEFF/, '');
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function requireColumn(index, sheetName, columnName) {
+  if (index < 0) {
+    throw new Error(`${sheetName} is missing the ${columnName} column.`);
+  }
+}
+
+function toNumber(val) {
+  if (val === null || val === undefined) return NaN;
+  const cleaned = String(val).replace(/[$,]/g, '').trim();
+  if (!cleaned) return NaN;
+  return Number(cleaned);
+}
+
+
+function normalizeMinType(value) {
+  const text = String(value || '').trim().toLowerCase();
+  if (text.includes('sq') || text.includes('foot') || text.includes('feet') || text === 'sf') return 'sqft';
+  return 'dollars';
+}
+
+function applyMinimumPrice(basePrice, partInfo) {
+  const min = Number(partInfo?.min) || 0;
+  const price = Number(partInfo?.price) || 0;
+
+  if (partInfo?.minType === 'sqft') {
+    const sqftMinimumPrice = min * price;
+    return Math.max(basePrice, sqftMinimumPrice);
+  }
+
+  return Math.max(basePrice, min);
+}
+
+function rowsToGlassMap(rows) {
+  // Expect header row containing columns like: Glass Type | Price | Min | Min Type
+  if (!rows || rows.length < 2) return {};
+
+  const header = rows[0].map(h => h.toLowerCase());
+  const nameIdx  = header.findIndex(h => h.includes('glass') || h.includes('type') || h.includes('part') || h.includes('name'));
+  const priceIdx = header.findIndex(h => h.includes('price'));
+  const minIdx   = header.findIndex(h => h.includes('min') && !h.includes('type'));
+  const minTypeIdx = header.findIndex(h => h.includes('min') && h.includes('type'));
+
+  requireColumn(nameIdx, 'Glass_Standard', 'Glass Type');
+  requireColumn(priceIdx, 'Glass_Standard', 'Price');
+  requireColumn(minIdx, 'Glass_Standard', 'Min');
+
+  const map = {};
+  for (let r = 1; r < rows.length; r++) {
+    const cols = rows[r];
+    const name = (cols[nameIdx] ?? '').trim();
+    if (!name) continue;
+
+    const price = toNumber(cols[priceIdx]);
+    const min   = toNumber(cols[minIdx]);
+    if (Number.isNaN(price)) continue;
+
+    map[name] = {
+      price: price,
+      min: Number.isNaN(min) ? 0 : min,
+      minType: normalizeMinType(minTypeIdx >= 0 ? cols[minTypeIdx] : '')
+    };
+  }
+  return map;
+}
+
+function findTierPriceColumn(header, tierNumber) {
+  return header.findIndex(h => {
+    const compact = h.replace(/\s+/g, '');
+    return compact.includes('price') && compact.includes(String(tierNumber));
+  });
+}
+
+function rowsToSpecialTierMaps(rows) {
+  // Expect header: Glass Type | Price Teir 2 | Price Teir 3 | ... | Price Teir 10 | Min | Min Type
+  const tierMaps = {};
+  for (let tier = 2; tier <= MAX_PRICE_TIER; tier++) {
+    tierMaps[tier] = {};
+  }
+
+  if (!rows || rows.length < 2) return tierMaps;
+
+  const header = rows[0].map(h => h.toLowerCase());
+  const nameIdx = header.findIndex(h => h.includes('glass') || h.includes('type') || h.includes('part') || h.includes('name'));
+  const minIdx = header.findIndex(h => h.includes('min') && !h.includes('type'));
+  const minTypeIdx = header.findIndex(h => h.includes('min') && h.includes('type'));
+  const tierPriceColumns = {};
+
+  requireColumn(nameIdx, 'Glass_Special', 'Glass Type');
+  requireColumn(minIdx, 'Glass_Special', 'Min');
+
+  for (let tier = 2; tier <= MAX_PRICE_TIER; tier++) {
+    tierPriceColumns[tier] = findTierPriceColumn(header, tier);
+  }
+
+  for (let r = 1; r < rows.length; r++) {
+    const cols = rows[r];
+    const name = (cols[nameIdx] ?? '').trim();
+    if (!name) continue;
+
+    const min = toNumber(cols[minIdx]);
+    const cleanMin = Number.isNaN(min) ? 0 : min;
+    const minType = normalizeMinType(minTypeIdx >= 0 ? cols[minTypeIdx] : '');
+
+    for (let tier = 2; tier <= MAX_PRICE_TIER; tier++) {
+      const priceIdx = tierPriceColumns[tier];
+      if (priceIdx < 0) continue;
+
+      const tierPrice = toNumber(cols[priceIdx]);
+      if (!Number.isNaN(tierPrice)) {
+        tierMaps[tier][name] = { price: tierPrice, min: cleanMin, minType: minType };
+      }
+    }
+  }
+
+  return tierMaps;
+}
+
+function rowsToHardwareMap(rows) {
+  // Expect header: Part | Price  (or Name | Price)
+  if (!rows || rows.length < 2) return {};
+
+  const header = rows[0].map(h => h.toLowerCase());
+  const nameIdx  = header.findIndex(h => h.includes('part') || h.includes('name') || h.includes('item') || h.includes('hardware'));
+  const priceIdx = header.findIndex(h => h.includes('price'));
+
+  requireColumn(nameIdx, 'Hardware', 'Part');
+  requireColumn(priceIdx, 'Hardware', 'Price');
+
+  const map = {};
+  for (let r = 1; r < rows.length; r++) {
+    const cols = rows[r];
+    const name = (cols[nameIdx] ?? '').trim();
+    if (!name) continue;
+
+    const price = toNumber(cols[priceIdx]);
+    if (Number.isNaN(price)) continue;
+
+    map[name] = price;
+  }
+  return map;
+}
+
+function normalizeCustomerName(name) {
+  return String(name || '').trim().toLowerCase();
+}
+
+function normalizePriceTier(value) {
+  const match = String(value || '').match(/\d+/);
+  if (!match) return 1;
+
+  const tier = Number(match[0]);
+  if (!Number.isFinite(tier)) return 1;
+  return Math.min(Math.max(Math.round(tier), 1), MAX_PRICE_TIER);
+}
+
+function rowsToCustomerPricingMap(rows) {
+  // Expected header: Customer | Price Tier. Tier 1 uses standard pricing.
+  if (!rows || rows.length < 2) return {};
+
+  const header = rows[0].map(h => h.toLowerCase());
+  const nameIdx = header.findIndex(h => h.includes('customer') || h.includes('name'));
+  const tierIdx = header.findIndex(h => h.includes('tier') || h.includes('teir') || h.includes('pricing') || h.includes('price'));
+
+  requireColumn(nameIdx, 'Customers', 'Customer');
+  requireColumn(tierIdx, 'Customers', 'Price Tier');
+
+  const map = {};
+  for (let r = 1; r < rows.length; r++) {
+    const cols = rows[r];
+    const name = (cols[nameIdx] ?? '').trim();
+    if (!name) continue;
+
+    map[normalizeCustomerName(name)] = {
+      name,
+      tier: normalizePriceTier(tierIdx >= 0 ? cols[tierIdx] : 1)
+    };
+  }
+
+  return map;
+}
+
+function getCustomerMatches(search) {
+  const needle = normalizeCustomerName(search);
+  if (!needle) return customerNames.slice(0, 12);
+
+  const startsWith = customerNames.filter(name => normalizeCustomerName(name).startsWith(needle));
+  const contains = customerNames.filter(name => {
+    const normalized = normalizeCustomerName(name);
+    return !normalized.startsWith(needle) && normalized.includes(needle);
+  });
+
+  return startsWith.concat(contains).slice(0, 12);
+}
+
+function setActivePricingForCustomer() {
+  const customerName = document.getElementById('customerName')?.value || '';
+  const customer = customerPricingMap[normalizeCustomerName(customerName)];
+  const tier = customer ? customer.tier : 1;
+
+  activePriceTier = tier;
+  glassPartsData = tierGlassPartsData[tier] || standardglassPartsData;
+
+  const status = document.getElementById('customerPricingStatus');
+  if (status) status.innerText = customer ? `Price Tier ${tier}` : 'Price Tier 1';
+
+  updateTotals();
+}
+
+function setupCustomerSearch() {
+  const input = document.getElementById('customerName');
+  const list = document.getElementById('customerSearchList');
+  if (!input || !list) return;
+
+  let currentIndex = -1;
+
+  function renderList() {
+    const matches = getCustomerMatches(input.value);
+    list.innerHTML = '';
+    currentIndex = -1;
+
+    if (!matches.length) {
+      list.style.display = 'none';
+      return;
+    }
+
+    matches.forEach((name, idx) => {
+      const customer = customerPricingMap[normalizeCustomerName(name)];
+      const li = document.createElement('li');
+      li.dataset.index = idx;
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = name;
+      const tierSmall = document.createElement('small');
+      tierSmall.textContent = `Tier ${customer?.tier || 1}`;
+      li.appendChild(nameSpan);
+      li.appendChild(tierSmall);
+      li.addEventListener('mousedown', e => {
+        e.preventDefault();
+        selectCustomer(name);
+      });
+      list.appendChild(li);
+    });
+
+    list.style.display = 'block';
+  }
+
+  function setActiveItem(items) {
+    items.forEach((li, idx) => li.classList.toggle('active', idx === currentIndex));
+    if (currentIndex >= 0 && items[currentIndex]) {
+      items[currentIndex].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function selectCustomer(name) {
+    input.value = name;
+    list.style.display = 'none';
+    currentIndex = -1;
+    setActivePricingForCustomer();
+    saveQuoteState();
+  }
+
+  input.addEventListener('input', () => {
+    renderList();
+    setActivePricingForCustomer();
+  });
+
+  input.addEventListener('focus', renderList);
+
+  input.addEventListener('blur', () => {
+    setTimeout(() => { list.style.display = 'none'; }, 120);
+  });
+
+  input.addEventListener('keydown', e => {
+    const items = list.querySelectorAll('li');
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      currentIndex = (currentIndex + 1) % items.length;
+      setActiveItem(items);
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      currentIndex = (currentIndex - 1 + items.length) % items.length;
+      setActiveItem(items);
+    } else if (e.key === 'Enter' && list.style.display === 'block' && items.length) {
+      e.preventDefault();
+      const indexToUse = currentIndex >= 0 ? currentIndex : 0;
+      selectCustomer(items[indexToUse].querySelector('span').textContent);
+    } else if (e.key === 'Escape') {
+      list.style.display = 'none';
+      currentIndex = -1;
+    }
+  });
+}
+
+function setLoadingState(isLoading, msg) {
+  const gt = document.getElementById('grandTotal');
+  if (!gt) return;
+  if (isLoading) {
+    gt.dataset._orig = gt.innerText;
+    gt.innerText = msg || 'Loading pricing from Google Sheets...';
+  } else if (gt.dataset._orig) {
+    gt.innerText = gt.dataset._orig;
+    delete gt.dataset._orig;
+  }
+}
+
+async function loadPricingFromSheets() {
+  // If URLs are not set yet, keep existing maps empty and allow user to still use UI
+  const needsSetup = [SHEET_CSV.glassStandard, SHEET_CSV.glassSpecial, SHEET_CSV.hardware]
+    .some(u => !u || u.includes("PASTE_"));
+  if (needsSetup) {
+    console.warn("Google Sheet CSV links not set yet in SHEET_CSV. Pricing tables will be empty until you paste them.");
+    return;
+  }
+
+  setLoadingState(true);
+
+  try {
+    const [stdText, spText, customerText, hwText] = await Promise.all([
+      fetchCsv(SHEET_CSV.glassStandard),
+      fetchCsv(SHEET_CSV.glassSpecial),
+      fetchCsv(SHEET_CSV.customers),
+      fetchCsv(SHEET_CSV.hardware)
+    ]);
+
+    const stdRows = parseCsv(stdText || '');
+    const spRows  = parseCsv(spText || '');
+    const customerRows = parseCsv(customerText || '');
+    const hwRows  = parseCsv(hwText || '');
+
+    standardglassPartsData = rowsToGlassMap(stdRows);
+    const specialTierMaps = rowsToSpecialTierMaps(spRows);
+    tierGlassPartsData = { 1: standardglassPartsData };
+    for (let tier = 2; tier <= MAX_PRICE_TIER; tier++) {
+      tierGlassPartsData[tier] = { ...standardglassPartsData, ...(specialTierMaps[tier] || {}) };
+    }
+    hardwareParts         = rowsToHardwareMap(hwRows);
+    customerPricingMap    = rowsToCustomerPricingMap(customerRows);
+    customerNames         = Object.values(customerPricingMap).map(customer => customer.name).sort();
+
+    setActivePricingForCustomer();
+
+    // Re-render any existing dropdown lists & totals
+    updateTotals();
+
+  } catch (err) {
+    console.error(err);
+    alert(`Could not load pricing from Google Sheets. ${err.message || 'Check your published CSV links and that the tabs are published as CSV.'}`);
+  } finally {
+    setLoadingState(false);
+  }
+}
+
+
+// ===================== BEHAVIOR =====================
+
+// Phone formatter
+document.getElementById('customerPhone').addEventListener('input', function (e) {
+  let input = e.target.value.replace(/\D/g, '');
+  if (input.length > 10) input = input.substring(0, 10);
+
+  let formatted = input;
+  if (input.length > 6) {
+    formatted = `(${input.substring(0,3)}) ${input.substring(3,6)}-${input.substring(6)}`;
+  } else if (input.length > 3) {
+    formatted = `(${input.substring(0,3)}) ${input.substring(3)}`;
+  } else if (input.length > 0) {
+    formatted = `(${input}`;
+  }
+  e.target.value = formatted;
+});
+
+// ✅ Print breakdown WITH each price & line total
+function printBreakdown() {
+  const customerName = document.getElementById('customerName').value || "N/A";
+  const customerPhone = document.getElementById('customerPhone').value || "N/A";
+  const orderNotes = document.getElementById('orderNotes')?.value || '';
+  const rows = Array.from(document.querySelectorAll('#glassTableBody tr'));
+  const printableRows = rows.map(row => ({
+    qty: row.querySelector('.qty')?.value || '',
+    width: row.querySelector('.width')?.value || '',
+    height: row.querySelector('.height')?.value || '',
+    glassType: row.querySelector('.glassTypeInput')?.value || '',
+    optionText: row.querySelector('.optionType')?.value || '',
+    eachPrice: row.querySelector('.eachPrice')?.innerText || '$0.00',
+    lineTotal: row.querySelector('.lineTotal')?.innerText || '$0.00'
+  })).filter(row => row.glassType.trim() !== '');
+
+  const hasOptions = printableRows.some(row => row.optionText.trim() !== '');
+  const hasOrderNotes = orderNotes.trim() !== '';
+
+  let breakdownWindow = window.open('', '', 'width=800,height=600');
+
+  breakdownWindow.document.write('<style>table {width:100%;border-collapse:collapse;} th,td {border:1px solid #000;padding:8px;text-align:center;} h2,h3 {text-align:center;} .order-notes {margin:0 auto 18px; max-width:720px; font-size:15px;} </style>');
+  breakdownWindow.document.write('</head><body>');
+  breakdownWindow.document.write('<h2>Kentucky Mirror and Plate Glass</h2>');
+
+  breakdownWindow.document.write(`<p style="text-align:center; font-size:16px; margin-bottom:10px;">
+    <strong>Customer Name:</strong> ${escapeHtml(customerName)} &nbsp;&nbsp;
+    <strong>Phone:</strong> ${escapeHtml(customerPhone)}
+  </p>`);
+
+  if (hasOrderNotes) {
+    breakdownWindow.document.write(`<p class="order-notes"><strong>Notes:</strong> ${escapeHtml(orderNotes)}</p>`);
+  }
+
+  const headers = ['Qty', 'Size (W x H)', 'Glass Type'];
+  if (hasOptions) headers.push('Options');
+  headers.push('Each Price', 'Line Total');
+
+  breakdownWindow.document.write('<table>');
+  breakdownWindow.document.write('<thead><tr>' + headers.map(header => `<th>${escapeHtml(header)}</th>`).join('') + '</tr></thead><tbody>');
+
+  printableRows.forEach(row => {
+    breakdownWindow.document.write('<tr>');
+    breakdownWindow.document.write(`<td>${escapeHtml(row.qty)}</td>`);
+    breakdownWindow.document.write(`<td>${escapeHtml(row.width)} x ${escapeHtml(row.height)}</td>`);
+    breakdownWindow.document.write(`<td>${escapeHtml(row.glassType)}</td>`);
+    if (hasOptions) breakdownWindow.document.write(`<td>${escapeHtml(row.optionText)}</td>`);
+    breakdownWindow.document.write(`<td>${escapeHtml(row.eachPrice)}</td>`);
+    breakdownWindow.document.write(`<td>${escapeHtml(row.lineTotal)}</td>`);
+    breakdownWindow.document.write('</tr>');
+  });
+
+  breakdownWindow.document.write('</tbody></table>');
+
+  const grandTotal = document.getElementById('grandTotal').innerText;
+  const grandTotalTax = document.getElementById('grandTotalTax').innerText;
+
+  breakdownWindow.document.write(`<h3>${grandTotal}</h3>`);
+  breakdownWindow.document.write(`<h3>${grandTotalTax}</h3>`);
+
+  breakdownWindow.document.write('</body></html>');
+  breakdownWindow.document.close();
+  breakdownWindow.print();
+}
+
+// Customer pricing is selected automatically from the customer search.
+
+// Clear line (trash icon)
+document.getElementById('glassTableBody').addEventListener('click', function(e) {
+  const btn = e.target.closest('.clear-line');
+  if (!btn) return;
+
+  const row = btn.closest('tr');
+  if (!row) return;
+
+  const qtyEl = row.querySelector('.qty');
+  const widthEl = row.querySelector('.width');
+  const heightEl = row.querySelector('.height');
+  const typeEl = row.querySelector('.glassTypeInput');
+  const optionEl = row.querySelector('.optionType');
+  const listEl = row.querySelector('.glassList');
+  const eachEl = row.querySelector('.eachPrice');
+  const lineEl = row.querySelector('.lineTotal');
+
+  if (qtyEl) qtyEl.value = 1;
+  if (widthEl) widthEl.value = '';
+  if (heightEl) heightEl.value = '';
+  if (typeEl) typeEl.value = '';
+  if (optionEl) optionEl.value = '';
+  if (listEl) { listEl.innerHTML = ''; listEl.style.display = 'none'; }
+  if (eachEl) eachEl.innerText = '$0.00';
+  if (lineEl) lineEl.innerText = '$0.00';
+
+  delete row.dataset.bevelAlerted;
+  delete row.dataset.plexiAlerted;
+
+  updateTotals();
+});
+
+// Hardware search events
+const hardwareSearchInput = document.getElementById('hardwareSearch');
+hardwareSearchInput.addEventListener('input', showHardwareList);
+hardwareSearchInput.addEventListener('focus', showHardwareList);
+hardwareSearchInput.addEventListener('keydown', function(e) {
+  const list = document.getElementById('hardwareList');
+  const items = list.querySelectorAll('li');
+
+  if (e.key === 'ArrowDown' && items.length) {
+    e.preventDefault();
+    hardwareActiveIndex = (hardwareActiveIndex + 1) % items.length;
+    setActiveHardwareItem(items);
+  } else if (e.key === 'ArrowUp' && items.length) {
+    e.preventDefault();
+    hardwareActiveIndex = (hardwareActiveIndex - 1 + items.length) % items.length;
+    setActiveHardwareItem(items);
+  } else if (e.key === 'Enter' && list.style.display === 'block' && items.length) {
+    e.preventDefault();
+    const indexToUse = hardwareActiveIndex >= 0 ? hardwareActiveIndex : 0;
+    selectHardware(items[indexToUse].querySelector('span').textContent);
+  } else if (e.key === 'Escape') {
+    hideHardwareList();
+  }
+});
+document.getElementById('hardwareDropdownBtn').addEventListener('click', toggleHardwareList);
+document.addEventListener('click', function(event) {
+  if (!document.getElementById('hardwareDropdown').contains(event.target)) hideHardwareList();
+});
+
+// ===================== FUNCTIONS =====================
+function parseInput(value) {
+  if (!value) return 0;
+  value = value.trim();
+  if (value.includes(' ')) {
+    const parts = value.split(' ');
+    const whole = parseFloat(parts[0]);
+    const fractionParts = parts[1].split('/');
+    return whole + (parseFloat(fractionParts[0]) / parseFloat(fractionParts[1]));
+  } else if (value.includes('/')) {
+    const fractionParts = value.split('/');
+    return parseFloat(fractionParts[0]) / parseFloat(fractionParts[1]);
+  } else {
+    return parseFloat(value);
+  }
+}
+
+function roundEven(num) {
+  if (isNaN(num)) return 0;
+  let rounded = Math.ceil(num);
+  return (rounded % 2 === 0) ? rounded : rounded + 1;
+}
+
+function addRow() {
+  const tbody = document.getElementById('glassTableBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="number" class="qty" value="1" min="1" style="width: 60px;"></td>
+    <td><input type="text" class="width"></td>
+    <td><input type="text" class="height"></td>
+    <td style="position:relative; overflow:visible;">
+      <input type="text" class="glassTypeInput largeDropdown" placeholder="Type to search glass...">
+      <ul class="glassList"></ul>
+    </td>
+    <td style="position:relative; overflow:visible;">
+      <input type="text" class="optionType" placeholder="Type option..." autocomplete="off">
+      <ul class="optionListSmart"></ul>
+    </td>
+    <td class="eachPrice">$0.00</td>
+    <td class="lineTotal">$0.00</td>
+    <td class="delete-cell">
+      <button class="icon-btn clear-line" aria-label="Clear line" title="Clear line" type="button">&times;</button>
+    </td>
+  `;
+
+  tbody.appendChild(tr);
+  setupGlassSearch(tr.querySelector('.glassTypeInput'), tr.querySelector('.glassList'));
+  setupOptionSearch(tr.querySelector('.optionType'), tr.querySelector('.optionListSmart'));
+  tr.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', () => {
+      updateTotals();
+      saveQuoteState();
+    });
+    el.addEventListener('change', () => {
+      updateTotals();
+      saveQuoteState();
+    });
+  });
+}
+
+
+function normalizeSearchText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/"/g, ' inch ')
+    .replace(/[^a-z0-9/]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getSearchTokens(value) {
+  return normalizeSearchText(value).split(' ').filter(Boolean);
+}
+
+function scoreSearchMatch(name, search) {
+  const normalizedName = normalizeSearchText(name);
+  const normalizedSearch = normalizeSearchText(search);
+  const tokens = getSearchTokens(search);
+
+  if (!tokens.length) return 0;
+  if (!tokens.every(token => normalizedName.includes(token))) return -1;
+
+  let score = 0;
+  if (normalizedName === normalizedSearch) score += 1000;
+  if (normalizedName.startsWith(normalizedSearch)) score += 500;
+
+  tokens.forEach(token => {
+    const index = normalizedName.indexOf(token);
+    if (index === 0) score += 120;
+    else if (index > 0 && normalizedName[index - 1] === ' ') score += 80;
+    else score += 30;
+  });
+
+  score -= Math.max(0, normalizedName.length - normalizedSearch.length) * 0.2;
+  return score;
+}
+
+const glassOptionChoices = [
+  'Bevel 1/2"',
+  'Bevel 1"',
+  'Bevel 1 1/4"',
+  'Shape',
+  'Pattern'
+];
+
+function getOptionMatches(search) {
+  return glassOptionChoices
+    .map(option => ({ option, score: scoreSearchMatch(option, search || '') }))
+    .filter(result => !search || result.score >= 0)
+    .sort((a, b) => b.score - a.score || a.option.localeCompare(b.option))
+    .map(result => result.option);
+}
+
+function setupOptionSearch(inputElement, listElement) {
+  if (!inputElement || !listElement) return;
+  let currentIndex = -1;
+
+  function renderList() {
+    const search = inputElement.value.trim();
+    const matches = getOptionMatches(search);
+    listElement.innerHTML = '';
+    currentIndex = -1;
+
+    matches.forEach((option, idx) => {
+      const li = document.createElement('li');
+      li.textContent = option;
+      li.dataset.index = idx;
+      li.addEventListener('mousedown', e => {
+        e.preventDefault();
+        selectOption(option);
+      });
+      listElement.appendChild(li);
+    });
+
+    listElement.style.display = matches.length ? 'block' : 'none';
+  }
+
+  function setActiveItem(items) {
+    items.forEach((li, idx) => li.classList.toggle('active', idx === currentIndex));
+    if (currentIndex >= 0 && items[currentIndex]) {
+      items[currentIndex].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function selectOption(option) {
+    inputElement.value = option;
+    listElement.style.display = 'none';
+    currentIndex = -1;
+    updateTotals();
+    saveQuoteState();
+  }
+
+  inputElement.addEventListener('input', () => {
+    renderList();
+    updateTotals();
+    saveQuoteState();
+  });
+
+  inputElement.addEventListener('focus', () => {
+    renderList();
+  });
+
+  inputElement.addEventListener('blur', () => {
+    setTimeout(() => {
+      listElement.style.display = 'none';
+      currentIndex = -1;
+    }, 120);
+  });
+
+  inputElement.addEventListener('keydown', e => {
+    const items = listElement.querySelectorAll('li');
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      currentIndex = (currentIndex + 1) % items.length;
+      setActiveItem(items);
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      currentIndex = (currentIndex - 1 + items.length) % items.length;
+      setActiveItem(items);
+    } else if (e.key === 'Enter' && listElement.style.display === 'block' && items.length) {
+      e.preventDefault();
+      const indexToUse = currentIndex >= 0 ? currentIndex : 0;
+      selectOption(items[indexToUse].textContent);
+    } else if (e.key === 'Escape') {
+      listElement.style.display = 'none';
+      currentIndex = -1;
+    }
+  });
+}
+
+function setupGlassSearch(inputElement, listElement) {
+  let currentIndex = -1;
+
+  function buildList() {
+    const search = inputElement.value.toLowerCase().trim();
+    listElement.innerHTML = '';
+    currentIndex = -1;
+
+    // If nothing typed, don't force a list open
+    if (!search) {
+      listElement.style.display = 'none';
+      return;
+    }
+
+    const matches = Object.keys(glassPartsData)
+      .map(glass => ({ glass, score: scoreSearchMatch(glass, search) }))
+      .filter(result => result.score >= 0)
+      .sort((a, b) => b.score - a.score || a.glass.localeCompare(b.glass))
+      .slice(0, 25)
+      .map(result => result.glass);
+
+    matches.forEach((glass, idx) => {
+      const li = document.createElement('li');
+      li.textContent = glass;
+      li.dataset.index = idx;
+
+      // Use mousedown so it fires before input loses focus
+      li.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        selectItem(glass);
+      });
+
+      listElement.appendChild(li);
+    });
+
+    listElement.style.display = matches.length ? 'block' : 'none';
+  }
+
+  function setActiveItem(items) {
+    items.forEach((li, idx) => {
+      li.classList.toggle('active', idx === currentIndex);
+    });
+    if (currentIndex >= 0 && items[currentIndex]) {
+      items[currentIndex].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function selectItem(glass) {
+    inputElement.value = glass;
+    inputElement.dataset.selectedGlass = glass;
+    listElement.style.display = 'none';
+    currentIndex = -1;
+    updateTotals();
+    saveQuoteState();
+  }
+
+  function hasExactSelectedGlass() {
+    const value = inputElement.value.trim();
+    return value && glassPartsData[value];
+  }
+
+  // Typing filters the list, but you can just hit Enter now
+  inputElement.addEventListener('input', () => {
+    const value = inputElement.value.trim();
+    inputElement.dataset.selectedGlass = glassPartsData[value] ? value : '';
+    buildList();
+  });
+
+  inputElement.addEventListener('focus', () => {
+    if (hasExactSelectedGlass()) {
+      inputElement.dataset.selectedGlass = inputElement.value.trim();
+      listElement.style.display = 'none';
+      return;
+    }
+
+    if (inputElement.value.trim()) {
+      buildList();
+    }
+  });
+
+  inputElement.addEventListener('blur', () => {
+    if (hasExactSelectedGlass()) {
+      inputElement.dataset.selectedGlass = inputElement.value.trim();
+      listElement.style.display = 'none';
+    }
+    saveQuoteState();
+  });
+
+  inputElement.addEventListener('keydown', (e) => {
+    const items = listElement.querySelectorAll('li');
+
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      currentIndex = (currentIndex + 1) % items.length;
+      setActiveItem(items);
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      currentIndex = (currentIndex - 1 + items.length) % items.length;
+      setActiveItem(items);
+    } else if (e.key === 'Enter') {
+      // If list is open and we have matches, Enter will select
+      if (listElement.style.display === 'block' && items.length) {
+        e.preventDefault();
+        const indexToUse = currentIndex >= 0 ? currentIndex : 0;
+        selectItem(items[indexToUse].textContent);
+      }
+    } else if (e.key === 'Escape') {
+      listElement.style.display = 'none';
+      currentIndex = -1;
+    }
+  });
+}
+
+
+
+
+function saveQuoteState() {
+  const rows = Array.from(document.querySelectorAll('#glassTableBody tr')).map(row => ({
+    qty: row.querySelector('.qty')?.value || '',
+    width: row.querySelector('.width')?.value || '',
+    height: row.querySelector('.height')?.value || '',
+    glassType: row.querySelector('.glassTypeInput')?.value || '',
+    optionType: row.querySelector('.optionType')?.value || ''
+  }));
+
+  const state = {
+    customerName: document.getElementById('customerName')?.value || '',
+    customerPhone: document.getElementById('customerPhone')?.value || '',
+    orderNotes: document.getElementById('orderNotes')?.value || '',
+    hardwareSearch: document.getElementById('hardwareSearch')?.value || '',
+    rows
+  };
+
+  try {
+    sessionStorage.setItem('glassQuoteDraft', JSON.stringify(state));
+  } catch (err) {
+    console.warn('Could not save quote draft.', err);
+  }
+}
+
+function restoreQuoteState() {
+  let state;
+  try {
+    state = JSON.parse(sessionStorage.getItem('glassQuoteDraft') || 'null');
+  } catch (err) {
+    console.warn('Could not restore quote draft.', err);
+    return false;
+  }
+
+  if (!state || !Array.isArray(state.rows)) return false;
+
+  const customerName = document.getElementById('customerName');
+  const customerPhone = document.getElementById('customerPhone');
+  const orderNotes = document.getElementById('orderNotes');
+  const hardwareSearch = document.getElementById('hardwareSearch');
+
+  if (customerName) customerName.value = state.customerName || '';
+  if (customerPhone) customerPhone.value = state.customerPhone || '';
+  if (orderNotes) orderNotes.value = state.orderNotes || '';
+  if (hardwareSearch) hardwareSearch.value = state.hardwareSearch || '';
+
+  const tbody = document.getElementById('glassTableBody');
+  if (!tbody) return false;
+  tbody.innerHTML = '';
+
+  const rows = state.rows.length ? state.rows : [{}];
+  rows.forEach(rowState => {
+    addRow();
+    const row = tbody.lastElementChild;
+    if (!row) return;
+
+    const glassInput = row.querySelector('.glassTypeInput');
+    row.querySelector('.qty').value = rowState.qty || '1';
+    row.querySelector('.width').value = rowState.width || '';
+    row.querySelector('.height').value = rowState.height || '';
+    if (glassInput) {
+      glassInput.value = rowState.glassType || '';
+      glassInput.dataset.selectedGlass = rowState.glassType || '';
+    }
+    row.querySelector('.optionType').value = rowState.optionType || '';
+  });
+
+  return true;
+}
+
+function updateTotals() {
+  let grandTotal = 0;
+  const rows = document.querySelectorAll('#glassTableBody tr');
+
+  rows.forEach(row => {
+    const widthInput = row.querySelector('.width').value;
+    const heightInput = row.querySelector('.height').value;
+    const glassType = row.querySelector('.glassTypeInput').value;
+    const optionValue = (row.querySelector('.optionType')?.value || '').trim();
+
+    const bevelChecked = optionValue.startsWith('Bevel');
+    const bevelWidth =
+      optionValue === 'Bevel 1/2"' ? '1/2' :
+      optionValue === 'Bevel 1"' ? '1' :
+      optionValue === 'Bevel 1 1/4"' ? '1 1/4' : '';
+
+    const shapeChecked = optionValue === 'Shape';
+    const patternChecked = optionValue === 'Pattern';
+
+    if (!glassType || !glassPartsData[glassType]) {
+      row.querySelector('.eachPrice').innerText = '$0.00';
+      row.querySelector('.lineTotal').innerText = '$0.00';
+      return;
+    }
+
+    let width = roundEven(parseInput(widthInput));
+    let height = roundEven(parseInput(heightInput));
+    if (isNaN(width) || isNaN(height)) {
+      row.querySelector('.eachPrice').innerText = '$0.00';
+      row.querySelector('.lineTotal').innerText = '$0.00';
+      return;
+    }
+
+// PLEXI — quote ONLY if the piece cannot be cut from a 48 x 96 sheet (any orientation)
+const isPlexi = glassType.toUpperCase().includes('PLEXI');
+
+if (isPlexi) {
+  const fitsNormal  = width  <= 48 && height <= 96; // 48 x 96
+  const fitsRotated = width  <= 96 && height <= 48; // 96 x 48
+
+  // If it doesn't fit in either orientation, it must be quoted
+  if (!fitsNormal && !fitsRotated) {
+    row.querySelector('.eachPrice').innerText = '$0.00';
+    row.querySelector('.lineTotal').innerText = 'Must be quoted by General Rubber';
+
+    if (row.dataset.plexiAlerted !== "true") {
+      alert("This size cannot be cut from a 48 x 96 sheet and must be quoted by General Rubber.");
+      row.dataset.plexiAlerted = "true";
+    }
+
+    return; // stop calculations for this row
+  }
+
+
+// If we get here, the piece fits in 48 x 96 somehow → continue with normal pricing...    } else {
+      delete row.dataset.plexiAlerted;
+    }
+
+    let area = (width * height) / 144;
+    const partInfo = glassPartsData[glassType];
+
+    // Minimum rules come from the sheet:
+    // - Min Type = dollars: Min is a fixed dollar minimum
+    // - Min Type = sqft: Min is a square-foot minimum
+    let basePrice;
+
+    const upperType = glassType.toUpperCase();
+    const isTempered = upperType.includes("TEMPERED");
+    const isPolished = upperType.includes("POLISHED");
+
+    // ANY OPTION REQUIRES POLISHED GLASS
+    if (optionValue && !isPolished) {
+
+      const desiredName = glassType.replace(/CLEAN CUT/i,'POLISHED').trim();
+      let polishedMatch = Object.keys(glassPartsData).find(g => g.toUpperCase()===desiredName.toUpperCase());
+      if(!polishedMatch){
+        polishedMatch = Object.keys(glassPartsData).find(g=>{
+          const gu=g.toUpperCase();
+          return gu.includes('POLISHED') && gu.replace(/POLISHED/,'').replace(/CLEAN CUT/,'').trim()===upperType.replace(/CLEAN CUT/,'').trim();
+        });
+      }
+
+      if (polishedMatch) {
+        row.querySelector('.glassTypeInput').value = polishedMatch;
+        updateTotals();
+        return;
+      }
+
+      row.querySelector('.eachPrice').innerText = '$0.00';
+      row.querySelector('.lineTotal').innerText = 'Must use polished glass';
+
+      return;
+    }
+
+    // 🚨 TEMPERED + SHAPE/PATTERN = MUST QUOTE BY GLENNY
+if (isTempered && (shapeChecked || patternChecked)) {
+  row.querySelector('.eachPrice').innerText = '$0.00';
+  row.querySelector('.lineTotal').innerText = 'Needs quoted by Glenny';
+
+  if (row.dataset.temperedShapeAlerted !== "true") {
+    alert("Tempered shapes must be quoted by Glenny.");
+    row.dataset.temperedShapeAlerted = "true";
+  }
+
+  return; // stop calculations for this row
+} else {
+  delete row.dataset.temperedShapeAlerted;
+}
+
+
+    basePrice = applyMinimumPrice(area * partInfo.price, partInfo);
+
+    // ===============================================================
+
+    let bevelCost = 0;
+    const thickness = glassType.includes('1/4') ? "1/4" :
+                      glassType.includes('3/8') ? "3/8" :
+                      glassType.includes('1/2') ? "1/2" : null;
+
+    if (bevelChecked && thickness && bevelPrices[thickness] && bevelPrices[thickness][bevelWidth]) {
+      const bevelData = bevelPrices[thickness][bevelWidth];
+      const perimeter = 2 * (width + height);
+      bevelCost = perimeter * bevelData.price;
+      if (bevelCost < bevelData.min) bevelCost = bevelData.min;
+      row.dataset.bevelAlerted = "false";
+    } else if (bevelChecked && row.dataset.bevelAlerted !== "true") {
+      alert("This glass type cannot be beveled.");
+      row.dataset.bevelAlerted = "true";
+    }
+
+    const qty = parseInt(row.querySelector('.qty')?.value) || 1;
+
+    let eachPrice = basePrice + bevelCost;
+    if (shapeChecked) {
+      eachPrice *= 1.25;
+    }
+
+    if (patternChecked) {
+      eachPrice += 50;
+    }
+let total = eachPrice * qty;
+
+    row.querySelector('.eachPrice').innerText = `$${eachPrice.toFixed(2)}`;
+    row.querySelector('.lineTotal').innerText = `$${total.toFixed(2)}`;
+
+    grandTotal += total;
+  });
+
+  document.getElementById('grandTotal').innerText =
+    `Grand Total: $${grandTotal.toFixed(2)}`;
+  document.getElementById('grandTotalTax').innerText =
+    `Grand Total with Tax (6%): $${(grandTotal * 1.06).toFixed(2)}`;
+}
+
+function clearForm() {
+  try {
+    sessionStorage.removeItem('glassQuoteDraft');
+  } catch (err) {
+    console.warn('Could not clear quote draft.', err);
+  }
+
+  document.getElementById('glassTableBody').innerHTML = '';
+  for (let i = 0; i < 5; i++) addRow();
+  document.getElementById('customerName').value = '';
+  document.getElementById('customerPhone').value = '';
+  document.getElementById('orderNotes').value = '';
+  clearHardware();
+  setActivePricingForCustomer();
+  updateTotals();
+  saveQuoteState();
+}
+
+let hardwareActiveIndex = -1;
+
+function getHardwareMatches(search) {
+  return Object.keys(hardwareParts)
+    .map(part => ({ part, score: scoreSearchMatch(part, search || '') }))
+    .filter(result => !search || result.score >= 0)
+    .sort((a, b) => b.score - a.score || a.part.localeCompare(b.part))
+    .slice(0, 25)
+    .map(result => result.part);
+}
+
+function selectHardware(part) {
+  document.getElementById('hardwareSearch').value = part;
+  document.getElementById('hardwarePrice').innerText =
+    `Hardware Price: ${hardwareParts[part].toFixed(2)}`;
+  hideHardwareList();
+  saveQuoteState();
+}
+
+function setActiveHardwareItem(items) {
+  items.forEach((li, idx) => li.classList.toggle('active', idx === hardwareActiveIndex));
+  if (hardwareActiveIndex >= 0 && items[hardwareActiveIndex]) {
+    items[hardwareActiveIndex].scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function showHardwareList() {
+  const list = document.getElementById('hardwareList');
+  const search = document.getElementById('hardwareSearch').value.trim();
+  const matches = getHardwareMatches(search);
+
+  list.innerHTML = '';
+  hardwareActiveIndex = -1;
+
+  matches.forEach(part => {
+    const li = document.createElement('li');
+    const price = hardwareParts[part];
+    const partSpan = document.createElement('span');
+    partSpan.textContent = part;
+    const priceSmall = document.createElement('small');
+    priceSmall.textContent = `$${price.toFixed(2)}`;
+    li.appendChild(partSpan);
+    li.appendChild(priceSmall);
+    li.addEventListener('mousedown', e => {
+      e.preventDefault();
+      selectHardware(part);
+    });
+    list.appendChild(li);
+  });
+
+  list.style.display = matches.length ? 'block' : 'none';
+}
+
+function hideHardwareList() {
+  const list = document.getElementById('hardwareList');
+  list.style.display = 'none';
+  hardwareActiveIndex = -1;
+}
+
+function clearHardware() {
+  document.getElementById('hardwareSearch').value = '';
+  document.getElementById('hardwareList').innerHTML = '';
+  document.getElementById('hardwarePrice').innerText = 'Hardware Price: $0.00';
+  hardwareActiveIndex = -1;
+  saveQuoteState();
+}
+
+function toggleHardwareList() {
+  const list = document.getElementById('hardwareList');
+  if (list.style.display === 'block') {
+    hideHardwareList();
+  } else {
+    showHardwareList();
+  }
+}
+
+
+
+
+
+function getWorkflowFields() {
+  return Array.from(document.querySelectorAll('#customerName, #customerPhone, #orderNotes, #glassTableBody input, #hardwareSearch'))
+    .filter(el => !el.disabled && el.offsetParent !== null);
+}
+
+function focusWorkflowField(field) {
+  field.focus();
+  if (typeof field.select === 'function') {
+    field.select();
+  }
+}
+
+function moveWorkflowFocus(currentField, direction = 1) {
+  const fields = getWorkflowFields();
+  const currentIndex = fields.indexOf(currentField);
+  if (currentIndex < 0) return;
+
+  const nextIndex = currentIndex + direction;
+  if (nextIndex < 0 || nextIndex >= fields.length) return;
+
+  updateTotals();
+  focusWorkflowField(fields[nextIndex]);
+}
+
+function setupTopFieldAutosave() {
+  ['customerName', 'customerPhone', 'orderNotes', 'hardwareSearch'].forEach(id => {
+    const field = document.getElementById(id);
+    if (!field) return;
+    field.addEventListener('input', saveQuoteState);
+    field.addEventListener('change', saveQuoteState);
+  });
+}
+
+function setupSpreadsheetKeyboardNavigation() {
+  document.addEventListener('keydown', function(e) {
+    const field = e.target.closest('#customerName, #customerPhone, #orderNotes, #glassTableBody input, #hardwareSearch');
+    if (!field || e.defaultPrevented) return;
+
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      moveWorkflowFocus(field, 1);
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      moveWorkflowFocus(field, e.shiftKey ? -1 : 1);
+    }
+  });
+}
+
+// ===================== STARTUP =====================
+document.addEventListener("DOMContentLoaded", async function () {
+  setupCustomerSearch();
+  setupTopFieldAutosave();
+  setupSpreadsheetKeyboardNavigation();
+
+  // Load pricing tables from Google Sheets (Glass + Hardware)
+  await loadPricingFromSheets();
+
+  // Set the active table by selected customer price tier
+  setActivePricingForCustomer();
+
+  const restored = restoreQuoteState();
+  if (!restored) {
+    for (let i = 0; i < 5; i++) addRow();
+  }
+  setActivePricingForCustomer();
+  updateTotals();
+  saveQuoteState();
+});
+</script>
+
+</body>
+</html>
+
+<style>#glassTable th:nth-child(5), #glassTable td:nth-child(5){width:180px !important;} .optionType{width:170px !important;}</style>
+
+<style>
+.glassTypeInput{
+  min-width:260px !important;
+  max-width:400px !important;
+  font-size:14px !important;
+  height:30px !important;
+}
+
+.glassList li{
+  font-size:14px !important;
+}
+
+.optionType{
+  width:180px !important;
+}
+</style>
+
+<style>
+/* Glass Type column should closely match textbox width */
+#glassTable th:nth-child(4),
+#glassTable td:nth-child(4){
+    width:420px !important;
+    max-width:420px !important;
+}
+
+.glassTypeInput{
+    width:390px !important;
+    min-width:390px !important;
+    max-width:390px !important;
+    font-size:14px !important;
+}
+
+.glassList{
+    width:390px !important;
+}
+</style>
+
+<style>
+#glassTable{
+    table-layout:auto !important;
+}
+
+#glassTable th:nth-child(4),
+#glassTable td:nth-child(4){
+    width:395px !important;
+    min-width:395px !important;
+    max-width:395px !important;
+    padding-left:4px !important;
+    padding-right:4px !important;
+}
+
+.glassTypeInput{
+    width:385px !important;
+    min-width:385px !important;
+    max-width:385px !important;
+}
+
+.glassList{
+    width:385px !important;
+}
+</style>
+
+<style>
+/* Final table sizing cleanup */
+#glassTable{
+    width: fit-content !important;
+    min-width: 0 !important;
+}
+
+#glassTable th:nth-child(1),
+#glassTable td:nth-child(1){width:55px !important;}
+
+#glassTable th:nth-child(2),
+#glassTable td:nth-child(2){width:70px !important;}
+
+#glassTable th:nth-child(3),
+#glassTable td:nth-child(3){width:70px !important;}
+
+#glassTable th:nth-child(4),
+#glassTable td:nth-child(4){
+    width:410px !important;
+    min-width:410px !important;
+    max-width:410px !important;
+}
+
+#glassTable th:nth-child(5),
+#glassTable td:nth-child(5){
+    width:220px !important;
+}
+
+.glassTypeInput{
+    width:385px !important;
+    min-width:385px !important;
+    max-width:385px !important;
+}
+
+.optionType{
+    width:180px !important;
+}
+</style>
+
+<style>
+/* Hardware section polish */
+#hardwareSection h2{
+    font-size:20px !important;
+}
+
+#hardwareSearch{
+    height:38px !important;
+    font-size:14px !important;
+}
+
+#hardwareDropdownBtn{
+    height:42px !important;
+    font-size:14px !important;
+}
+
+#hardwareList{
+    max-height:300px !important;
+    font-size:14px !important;
+}
+
+#hardwareList li{
+    padding:8px 10px !important;
+    font-size:14px !important;
+}
+</style>
+
+<style>
+/* Move Hardware section up */
+#hardwareSection{
+    margin-top:5px !important;
+    padding-top:5px !important;
+}
+
+#hardwareSection h2{
+    margin-top:0 !important;
+    margin-bottom:8px !important;
+}
+</style>
+
+<style>
+#navBar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+    margin:10px 0 20px 0;
+    padding:10px;
+    background:#f5f5f5;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+#navBar a{
+    background:#007BFF;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+#navBar a:hover{
+    opacity:.9;
+}
+
+h1{
+    text-align:center;
+    margin-top:10px;
+}
+</style>
+
+<style>
+/* Remove border around navigation bar */
+#navBar{
+    border:none !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    padding:5px 0 !important;
+}
+</style>
+
+<style id="responsive-screen-fit">
+/* Responsive screen fit: desktop/tablet should fit without sideways scrolling. */
+html{
+  box-sizing:border-box;
+}
+
+*, *::before, *::after{
+  box-sizing:inherit;
+}
+
+body{
+  width:100% !important;
+  max-width:1450px !important;
+  margin:0 auto !important;
+  padding:clamp(8px, 1vw, 18px) !important;
+  overflow-x:hidden;
+}
+
+h1{
+  font-size:clamp(20px, 2vw, 30px) !important;
+  margin:6px 0 10px !important;
+}
+
+h2{
+  font-size:clamp(18px, 1.5vw, 24px) !important;
+  margin:8px 0 !important;
+}
+
+#navBar{
+  margin:6px 0 12px !important;
+  padding:8px !important;
+  gap:8px !important;
+}
+
+#navBar a{
+  font-size:clamp(12px, .95vw, 16px) !important;
+  padding:6px 8px !important;
+}
+
+body > div[style*="display:block"]{
+  width:100% !important;
+  max-width:100% !important;
+}
+
+body > div[style*="display:block"] > div:first-child{
+  width:100% !important;
+  max-width:100% !important;
+  align-items:stretch !important;
+}
+
+/* Customer section */
+body > div[style*="display:block"] > div:first-child > div[style*="max-width: 600px"]{
+  width:100% !important;
+  max-width:min(620px, 100%) !important;
+}
+
+#customerName,
+#customerPhone{
+  height:34px !important;
+  font-size:clamp(12px, .95vw, 14px) !important;
+}
+
+/* Pricing table */
+#glassTable{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  table-layout:fixed !important;
+  border-collapse:collapse !important;
+}
+
+#glassTable th,
+#glassTable td{
+  padding:clamp(4px, .55vw, 9px) !important;
+  font-size:clamp(11px, .8vw, 14px) !important;
+  white-space:normal !important;
+  overflow:visible !important;
+}
+
+#glassTable th:nth-child(1),
+#glassTable td:nth-child(1){width:5% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(2),
+#glassTable td:nth-child(2){width:8% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(3),
+#glassTable td:nth-child(3){width:8% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(4),
+#glassTable td:nth-child(4){width:36% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(5),
+#glassTable td:nth-child(5){width:20% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(6),
+#glassTable td:nth-child(6){width:10% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(7),
+#glassTable td:nth-child(7){width:10% !important; min-width:0 !important; max-width:none !important;}
+#glassTable th:nth-child(8),
+#glassTable td:nth-child(8){width:3% !important; min-width:36px !important; max-width:none !important;}
+
+#glassTable input,
+#glassTable select,
+.qty,
+.width,
+.height,
+.glassTypeInput,
+.optionType{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:clamp(28px, 2.1vw, 34px) !important;
+  font-size:clamp(11px, .85vw, 14px) !important;
+  padding:4px 6px !important;
+}
+
+.glassList{
+  width:100% !important;
+  min-width:min(360px, 90vw) !important;
+  max-width:min(520px, 92vw) !important;
+}
+
+.glassList li{
+  padding:8px 10px !important;
+  font-size:clamp(12px, .9vw, 14px) !important;
+}
+
+.icon-btn{
+  width:30px !important;
+  height:30px !important;
+  padding:2px !important;
+  font-size:16px !important;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px !important;
+}
+
+.buttons button,
+#hardwareSection button{
+  padding:8px 12px !important;
+  font-size:clamp(12px, .95vw, 15px) !important;
+}
+
+#grandTotal,
+#grandTotalTax,
+#hardwarePrice{
+  font-size:clamp(16px, 1.25vw, 20px) !important;
+  margin:8px 0 !important;
+}
+
+/* Hardware */
+#hardwareSection{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:700px !important;
+  margin-top:8px !important;
+}
+
+#hardwareDropdown{
+  width:100% !important;
+  max-width:700px !important;
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+}
+
+#hardwareSearch{
+  width:100% !important;
+  min-width:0 !important;
+  flex:1 1 auto;
+}
+
+#hardwareDropdownBtn{
+  flex:0 0 42px;
+  margin-left:0 !important;
+}
+
+#hardwareList{
+  width:100% !important;
+  max-width:700px !important;
+}
+
+@media (max-width: 900px){
+  body{
+    padding:8px !important;
+  }
+
+  #glassTable th,
+  #glassTable td{
+    padding:4px !important;
+  }
+
+  #glassTable th:nth-child(4),
+  #glassTable td:nth-child(4){width:32% !important;}
+  #glassTable th:nth-child(5),
+  #glassTable td:nth-child(5){width:22% !important;}
+}
+
+@media (max-width: 700px){
+  body{
+    max-width:none !important;
+    overflow-x:auto;
+  }
+
+  body > div[style*="display:block"]{
+    min-width:920px !important;
+  }
+
+  #navBar,
+  h1,
+  #hardwareSection{
+    min-width:0 !important;
+  }
+
+  #glassTable{
+    min-width:900px !important;
+  }
+}
+</style>
+
+<style id="order-notes-fit">
+#orderNotes{
+  width:100% !important;
+  height:34px !important;
+  font-size:clamp(12px, .95vw, 14px) !important;
+  border:1px solid #aaa;
+  border-radius:6px;
+  padding:7px 9px !important;
+  box-sizing:border-box;
+}
+
+#orderNotes:focus{
+  outline:2px solid #8bbcff;
+  border-color:#4d90fe;
+}
+
+body > div[style*="display:block"] > div:first-child > div[style*="max-width: 600px"]{
+  max-width:min(900px, 100%) !important;
+}
+
+#glassTable th:nth-child(1),
+#glassTable td:nth-child(1){width:5% !important;}
+#glassTable th:nth-child(2),
+#glassTable td:nth-child(2){width:8% !important;}
+#glassTable th:nth-child(3),
+#glassTable td:nth-child(3){width:8% !important;}
+#glassTable th:nth-child(4),
+#glassTable td:nth-child(4){width:36% !important;}
+#glassTable th:nth-child(5),
+#glassTable td:nth-child(5){width:20% !important;}
+#glassTable th:nth-child(6),
+#glassTable td:nth-child(6){width:10% !important;}
+#glassTable th:nth-child(7),
+#glassTable td:nth-child(7){width:10% !important;}
+#glassTable th:nth-child(8),
+#glassTable td:nth-child(8){width:3% !important; min-width:36px !important;}
+
+@media (max-width: 700px){
+  body > div[style*="display:block"]{
+    min-width:920px !important;
+  }
+
+  #glassTable{
+    min-width:900px !important;
+  }
+}
+</style>
+
+<style>
+:root{
+  --page:#eef2f6;
+  --panel:#ffffff;
+  --panel-soft:#f8fafc;
+  --text:#172033;
+  --muted:#667085;
+  --line:#d8dee8;
+  --line-strong:#c5cfdd;
+  --accent:#1f6f8b;
+  --accent-dark:#185a72;
+  --success:#176b3a;
+  --danger:#a53a32;
+  --shadow:0 14px 35px rgba(25, 39, 62, .10);
+}
+
+*{box-sizing:border-box;}
+html{background:var(--page);}
+body{
+  margin:0 !important;
+  max-width:none !important;
+  min-height:100vh;
+  background:var(--page) !important;
+  color:var(--text);
+  font-family:Inter, "Segoe UI", Arial, sans-serif !important;
+  font-size:14px;
+}
+
+.app-shell{
+  width:min(1500px, calc(100vw - 28px));
+  margin:0 auto;
+  padding:16px 0 22px;
+}
+
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:14px;
+}
+
+.brand-kicker{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+h1{
+  margin:2px 0 0 !important;
+  color:var(--text);
+  font-size:clamp(24px, 2.2vw, 34px) !important;
+  line-height:1.05;
+  text-align:left !important;
+}
+
+.app-nav,
+#navBar{
+  display:flex !important;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:10px;
+  margin:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:0 !important;
+}
+
+.app-nav a,
+#navBar a{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:10px 15px !important;
+  border:1px solid var(--line);
+  border-radius:7px !important;
+  background:#fff !important;
+  color:#344054 !important;
+  font-size:14px !important;
+  font-weight:700;
+  text-decoration:none !important;
+}
+
+.app-nav a:hover,
+#navBar a:hover{
+  border-color:var(--accent);
+  color:var(--accent-dark) !important;
+}
+
+.quote-workspace{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 300px;
+  gap:14px;
+  align-items:start;
+}
+
+.workspace-main{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+
+.panel,
+.summary-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+
+.panel{padding:14px;}
+
+.panel-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.panel-heading h2{
+  margin:0 !important;
+  color:var(--text);
+  font-size:17px !important;
+  line-height:1.2;
+}
+
+.customer-grid{
+  display:grid !important;
+  grid-template-columns:minmax(210px, 1fr) minmax(160px, .7fr) minmax(230px, 1.2fr);
+  gap:10px;
+  width:100%;
+  max-width:none !important;
+}
+
+.field-block{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.field-block > span{
+  color:#344054;
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+input, select, textarea{
+  border:1px solid var(--line-strong) !important;
+  border-radius:6px !important;
+  background:#fff;
+  color:var(--text);
+}
+
+#customerName,
+#customerPhone,
+#orderNotes,
+#hardwareSearch,
+#glassTable input,
+#glassTable select{
+  width:100% !important;
+  height:34px !important;
+  padding:6px 9px !important;
+  font-size:14px !important;
+}
+
+input:focus, select:focus, textarea:focus{
+  outline:3px solid rgba(31,111,139,.18) !important;
+  border-color:var(--accent) !important;
+}
+
+.table-shell{
+  width:100%;
+  overflow:visible;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+}
+
+#glassTable{
+  width:100% !important;
+  table-layout:fixed !important;
+  border-collapse:separate !important;
+  border-spacing:0 !important;
+  background:#fff;
+}
+
+#glassTable th,
+#glassTable td{
+  border:0 !important;
+  border-bottom:1px solid var(--line) !important;
+  padding:8px 7px !important;
+  white-space:normal !important;
+  vertical-align:middle;
+  text-align:left !important;
+  font-size:13px !important;
+}
+
+#glassTable th{
+  background:var(--panel-soft);
+  color:#475467;
+  font-size:11px !important;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+#glassTable tbody tr:hover td{background:#f7fbfd;}
+#glassTable tbody tr:last-child td{border-bottom:0 !important;}
+#glassTable th:nth-child(1), #glassTable td:nth-child(1){width:6% !important;}
+#glassTable th:nth-child(2), #glassTable td:nth-child(2){width:8% !important;}
+#glassTable th:nth-child(3), #glassTable td:nth-child(3){width:8% !important;}
+#glassTable th:nth-child(4), #glassTable td:nth-child(4){width:36% !important;}
+#glassTable th:nth-child(5), #glassTable td:nth-child(5){width:18% !important;}
+#glassTable th:nth-child(6), #glassTable td:nth-child(6){width:11% !important; text-align:right !important;}
+#glassTable th:nth-child(7), #glassTable td:nth-child(7){width:11% !important; text-align:right !important;}
+#glassTable th:nth-child(8), #glassTable td:nth-child(8){width:40px !important; text-align:center !important;}
+
+.eachPrice,
+.lineTotal{
+  color:#1d2939;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+
+.glassTypeInput,
+.optionType{
+  min-width:0 !important;
+  max-width:none !important;
+}
+
+.glassList,
+.customer-search-list,
+#hardwareList{
+  border:1px solid var(--line-strong) !important;
+  border-radius:7px !important;
+  box-shadow:0 18px 34px rgba(25,39,62,.18) !important;
+}
+
+.glassList li,
+.customer-search-list li,
+#hardwareList li{
+  padding:9px 11px !important;
+  font-size:13px !important;
+}
+
+.glassList li:hover,
+.glassList li.active,
+.customer-search-list li:hover,
+.customer-search-list li.active,
+#hardwareList li:hover,
+#hardwareList li.active{
+  background:#e9f5f8 !important;
+}
+
+.hardware-control{
+  display:flex;
+  gap:6px;
+  width:100% !important;
+  max-width:none !important;
+}
+
+#hardwareDropdownBtn{
+  flex:0 0 40px;
+  margin:0 !important;
+  border:1px solid var(--line-strong) !important;
+  border-radius:6px !important;
+  background:var(--panel-soft) !important;
+  color:#344054;
+  font-weight:900;
+  cursor:pointer;
+}
+
+#hardwarePrice{
+  margin:10px 0 0 !important;
+  color:var(--text);
+  font-size:16px !important;
+}
+
+.summary-panel{
+  position:sticky;
+  top:12px;
+}
+
+.summary-card{
+  padding:14px;
+}
+
+.summary-heading{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+#grandTotal,
+#grandTotalTax{
+  margin:0 !important;
+  padding:11px 0;
+  border-top:1px solid var(--line);
+  color:var(--text);
+  font-size:16px !important;
+  line-height:1.25;
+}
+
+#grandTotalTax{
+  color:var(--success);
+  font-size:21px !important;
+  font-weight:900;
+}
+
+.summary-actions,
+.buttons{
+  display:flex !important;
+  flex-direction:column;
+  gap:8px;
+  margin-top:12px !important;
+}
+
+.btn,
+.buttons button,
+#hardwareSection button{
+  min-height:36px;
+  border:1px solid transparent !important;
+  border-radius:7px !important;
+  padding:8px 12px !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+  cursor:pointer;
+}
+
+.btn-primary,
+.buttons button:first-child{
+  background:var(--accent) !important;
+  color:#fff !important;
+}
+
+.btn-print{
+  width:100%;
+  background:var(--success) !important;
+  color:#fff !important;
+}
+
+.btn-secondary,
+.buttons button:nth-child(2),
+#hardwareSection button{
+  background:#fff !important;
+  color:#344054 !important;
+  border-color:var(--line-strong) !important;
+}
+
+.icon-btn,
+.clear-line{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px !important;
+  height:28px !important;
+  padding:0 !important;
+  border:1px solid #f0c8c4 !important;
+  border-radius:6px !important;
+  background:#fff7f6 !important;
+  color:var(--danger) !important;
+  font-size:20px !important;
+  line-height:1 !important;
+}
+
+.visually-hidden{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+
+@media (max-width: 1100px){
+  .quote-workspace{grid-template-columns:1fr;}
+  .summary-panel{position:static;}
+  .summary-actions{flex-direction:row;}
+}
+
+@media (max-width: 760px){
+  .app-shell{width:100%; padding:10px;}
+  .app-header{align-items:flex-start; flex-direction:column;}
+  .app-nav{justify-content:flex-start;}
+  .customer-grid{grid-template-columns:1fr;}
+  .table-shell{overflow-x:auto;}
+  #glassTable{min-width:900px !important;}
+  .summary-actions{flex-direction:column;}
+}
+</style>
+
+
+<style>
+.optionListSmart{
+  position:absolute !important;
+  top:calc(100% + 4px) !important;
+  left:0 !important;
+  right:0 !important;
+  z-index:100000 !important;
+  display:none;
+  max-height:220px !important;
+  overflow-y:auto !important;
+  margin:0 !important;
+  padding:4px 0 !important;
+  list-style:none !important;
+  background:#fff !important;
+  border:1px solid var(--line-strong, #c5cfdd) !important;
+  border-radius:7px !important;
+  box-shadow:0 18px 34px rgba(25,39,62,.18) !important;
+}
+
+.optionListSmart li{
+  padding:9px 11px !important;
+  cursor:pointer !important;
+  font-size:13px !important;
+  text-align:left !important;
+}
+
+.optionListSmart li:hover,
+.optionListSmart li.active{
+  background:#e9f5f8 !important;
+}
+</style>
